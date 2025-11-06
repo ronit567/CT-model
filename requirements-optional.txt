@@ -1,0 +1,4 @@
+monai>=1.2
+nnunetv2>=2.3
+onnxruntime-gpu>=1.16
+mat73>=0.62

@@ -67,8 +67,6 @@ def segment_wmh(
         mask_path = Path(mask_path)  # ensure Path type
         _run_unet(flair_path, mask_path, prob_path, config)
         bin_path = out_dir / "wmh_mask.nii.gz"
-        from scipy.ndimage import label as nd_label  # local import to avoid heavy dependency at top
-
         _binarize_probability(prob_path, bin_path, config.wmh.probability_threshold, config.wmh.min_lesion_voxels)
         result.update({"probability": prob_path, "mask": bin_path})
     else:

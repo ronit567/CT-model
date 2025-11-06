@@ -4,8 +4,8 @@ from __future__ import annotations
 
 from pathlib import Path
 
+import nibabel as nib
 import numpy as np
-import SimpleITK as sitk
 from skimage.filters import frangi
 from skimage.morphology import remove_small_objects
 
@@ -35,11 +35,14 @@ def detect_pvs(t2_path: Path, mask_path: Path, out_dir: Path, config: PipelineCo
     """Enhance and extract perivascular space candidates."""
 
     out_dir.mkdir(parents=True, exist_ok=True)
-    t2_img = sitk.ReadImage(str(t2_path))
-    mask_img = sitk.ReadImage(str(mask_path))
+    t2_img = nib.load(str(t2_path))
+    mask_img = nib.load(str(mask_path))
 
-    t2_data = sitk.GetArrayFromImage(t2_img).astype(np.float32)
-    mask_data = sitk.GetArrayFromImage(mask_img).astype(bool)
+    t2_data = t2_img.get_fdata(dtype=np.float32)
+    mask_data = mask_img.get_fdata().astype(bool)
+    if not mask_data.any():
+        log.warning("PVS mask is empty; using entire volume for filtering")
+        mask_data = np.ones_like(mask_data, dtype=bool)
 
     log.info("Enhancing PVS via Frangi filter")
     response = _frangi_response(t2_data, config)

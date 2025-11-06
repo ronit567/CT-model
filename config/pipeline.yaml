@@ -1,0 +1,18 @@
+work_dir: data/processed
+registration:
+  metric: MI
+  stiffness: 1.0
+  smoothing_sigma: 2.0
+wmh:
+  mode: unet
+  checkpoint_path: models/wmh_unet.pt
+  probability_threshold: 0.5
+  min_lesion_voxels: 20
+pvs:
+  frangi_scale_range: [0.2, 2.0]
+  frangi_scale_steps: 5
+  response_threshold: 0.15
+  min_cluster_voxels: 5
+matlab:
+  enable: true
+  script_dir: matlab

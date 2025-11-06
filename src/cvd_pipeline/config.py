@@ -58,28 +58,23 @@ def load_config(path: Path) -> PipelineConfig:
     with path.open("r", encoding="utf-8") as f:
         data = yaml.safe_load(f)
 
+    wmh_data = data.get("wmh", {}).copy()
+    if "checkpoint_path" in wmh_data and wmh_data["checkpoint_path"]:
+        wmh_data["checkpoint_path"] = Path(wmh_data["checkpoint_path"])
+    pvs_data = data.get("pvs", {}).copy()
+    if "frangi_scale_range" in pvs_data:
+        pvs_data["frangi_scale_range"] = tuple(pvs_data["frangi_scale_range"])
+    matlab_data = data.get("matlab", {}).copy()
+    if "matlab_root" in matlab_data and matlab_data["matlab_root"]:
+        matlab_data["matlab_root"] = Path(matlab_data["matlab_root"])
+    if "script_dir" in matlab_data and matlab_data["script_dir"]:
+        matlab_data["script_dir"] = Path(matlab_data["script_dir"])
+
     cfg = PipelineConfig(
         work_dir=Path(data["work_dir"]),
         registration=RegistrationConfig(**data.get("registration", {})),
-        wmh=WMHSegmentationConfig(
-            **{
-                **data.get("wmh", {}),
-                "checkpoint_path": (
-                    Path(data["wmh"]["checkpoint_path"]) if data.get("wmh", {}).get("checkpoint_path") else None
-                ),
-            }
-        ),
-        pvs=PVSConfig(**data.get("pvs", {})),
-        matlab=MATLABConfig(
-            **{
-                **data.get("matlab", {}),
-                "matlab_root": (
-                    Path(data["matlab"]["matlab_root"]) if data.get("matlab", {}).get("matlab_root") else None
-                ),
-                "script_dir": (
-                    Path(data["matlab"]["script_dir"]) if data.get("matlab", {}).get("script_dir") else None
-                ),
-            }
-        ),
+        wmh=WMHSegmentationConfig(**wmh_data),
+        pvs=PVSConfig(**pvs_data),
+        matlab=MATLABConfig(**matlab_data),
     )
     return cfg

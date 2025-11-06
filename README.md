@@ -54,6 +54,14 @@ python -m cvd_pipeline.cli run \
 
 This command orchestrates the Python preprocessing, WMH segmentation, PVS detection, and invokes MATLAB for quantitative analysis and report synthesis. Outputs are written under `data/processed/<subject-id>`.
 
+### Running Unit Tests
+
+```bash
+python -m unittest discover tests
+```
+
+Tests are lightweight smoke checks and will skip automatically if optional developer dependencies such as `pyyaml` or `click` are unavailable.
+
 ## Requirements
 
 - Python ≥ 3.9

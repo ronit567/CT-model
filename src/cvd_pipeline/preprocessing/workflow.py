@@ -42,7 +42,7 @@ def preprocess_subject(
 
     n4_bias_correct(flair_path, flair_bias)
     normalize_intensity(flair_bias, flair_norm)
-    brain_image, brain_mask = brain_extraction(flair_norm, flair_masked)
+    brain_image, brain_mask = brain_extraction(flair_norm, flair_masked, mask_out_path=flair_mask)
 
     t1_registered = out_dir / "t1_to_flair.nii.gz"
     t2_registered = out_dir / "t2_to_flair.nii.gz"

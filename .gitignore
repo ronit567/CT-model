@@ -1,0 +1,27 @@
+# Python artefacts
+__pycache__/
+*.py[cod]
+*.so
+.python-version
+.venv/
+
+# Build artefacts
+dist/
+build/
+*.egg-info/
+
+# Data outputs
+data/processed/
+data/interim/
+
+# MATLAB cache
+*.asv
+*.m~
+
+# Reports
+reports/
+
+# VSCode / editor
+.vscode/
+.idea/
+*.swp

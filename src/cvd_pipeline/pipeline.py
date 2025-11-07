@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import subprocess
+from dataclasses import asdict
 from pathlib import Path
 
 from cvd_pipeline.config import PipelineConfig
@@ -27,6 +28,7 @@ def run_pipeline(
     work_dir = ensure_dir(config.work_dir / subject_id)
     preprocess_dir = ensure_dir(work_dir / "preprocessed")
     preprocess = preprocess_subject(t1, flair, t2, preprocess_dir, config)
+    preprocess_dict = {k: str(v) for k, v in asdict(preprocess).items()}
 
     segmentation_dir = ensure_dir(work_dir / "wmh")
     segmentation = segment_wmh(preprocess.flair, preprocess.flair_mask, segmentation_dir, config)
@@ -38,7 +40,7 @@ def run_pipeline(
 
     matlab_results = run_matlab_quantification(subject_id, work_dir, config)
     outputs = {
-        "preprocessing": preprocess.__dict__,
+        "preprocessing": preprocess_dict,
         "wmh": {k: str(v) for k, v in segmentation.items()},
         "pvs": {k: str(v) for k, v in pvs.items()},
         "pvs_summary": pvs_summary.to_dict(),

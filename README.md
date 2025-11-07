@@ -62,6 +62,16 @@ python -m unittest discover tests
 
 Tests are lightweight smoke checks and will skip automatically if optional developer dependencies such as `pyyaml` or `click` are unavailable.
 
+### Visualizing Results
+
+After a run completes you can create a quick overlay PNG (FLAIR + WMH + PVS) with:
+
+```bash
+python -m cvd_pipeline.cli preview --subject-dir data/processed/SUBJ001
+```
+
+The image is saved to `data/processed/SUBJ001/reports/quicklook.png`. You can also open any of the generated NIfTI files (e.g., `preprocessed/flair_brain.nii.gz`, `wmh/wmh_mask.nii.gz`, `pvs/pvs_mask.nii.gz`) in ITK-SNAP, 3D Slicer, or FSLeyes for interactive inspection.
+
 ## Requirements
 
 - Python ≥ 3.9

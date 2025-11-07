@@ -13,12 +13,15 @@ from cvd_pipeline.utils.io import save_nifti
 def n4_bias_correct(input_path: Path, out_path: Path, shrink_factor: int = 2, convergence: int = 50) -> Path:
     """Apply N4 bias-field correction to `input_path` and write to `out_path`."""
 
-    image = sitk.ReadImage(str(input_path))
+    image = sitk.ReadImage(str(input_path), sitk.sitkFloat32)
     mask_image = sitk.OtsuThreshold(image, 0, 1, 200)
 
     corrector = sitk.N4BiasFieldCorrectionImageFilter()
     corrector.SetMaximumNumberOfIterations([convergence] * 4)
-    corrector.SetShrinkFactor(shrink_factor)
+    try:
+        corrector.SetShrinkFactor(shrink_factor)
+    except AttributeError:  # older SimpleITK
+        pass
     corrected = corrector.Execute(image, mask_image)
 
     sitk.WriteImage(corrected, str(out_path))

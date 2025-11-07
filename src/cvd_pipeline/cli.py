@@ -10,6 +10,7 @@ from cvd_pipeline import __version__
 from cvd_pipeline.config import load_config
 from cvd_pipeline.pipeline import run_pipeline
 from cvd_pipeline.utils.logging import configure_logging
+from cvd_pipeline.visualization import generate_quicklook
 
 
 @click.group()
@@ -41,3 +42,27 @@ def info() -> None:
 
     click.echo("cvd-pipeline: automated cerebrovascular disease imaging analysis")
     click.echo(f"Version: {__version__}")
+
+
+@main.command()
+@click.option(
+    "--subject-dir",
+    type=click.Path(path_type=Path, exists=True, file_okay=False),
+    required=True,
+    help="Processed subject directory (e.g., data/processed/SUBJ001).",
+)
+@click.option(
+    "--output",
+    "output_path",
+    type=click.Path(path_type=Path, dir_okay=False),
+    help="Optional output PNG path. Defaults to <subject-dir>/reports/quicklook.png",
+)
+def preview(subject_dir: Path, output_path: Path | None) -> None:
+    """Create a PNG overlay to visually inspect WMH/PVS outputs."""
+
+    result_path = generate_quicklook(subject_dir, output_path)
+    click.echo(f"Preview saved to {result_path}")
+
+
+if __name__ == "__main__":  # pragma: no cover
+    main()
